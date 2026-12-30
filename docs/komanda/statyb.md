@@ -1,0 +1,53 @@
+# STATYB – statybininko versija, kainos, normos, dokumentai (šaka `pramone/statyb`)
+- PADARYTA: kiekiai su kilme; kainynas, 3 lygiai, +10 % rinka, PVM atskirai; trukmė etapais; konstrukcijų patikra; inžinerija; normos su punktais; PDF (viršelis su 3D vaizdu, turinys su nuorodomis, A3–A1, tikslus mastelis) ir CSV; 7 skydeliai. Simuliatoriaus ir animacijos nėra.
+- **GALUTINĖ PATIKRA ANT UŽŠALDYTOS VERSIJOS** (`kurimas` 8cc30e76, 15:50–15:52 UTC): 48 šablonai, 0 virš 100 %; savi testai 133 iš 133. **Suma ekranas = PDF = CSV**, po vieną tipui: `lesis-prie-upes` 84 336, `plytu-sekcijinis` 8 994, `miesto` 6 989, `logistika` 11 163, `termos` 8 740, `dangaus-tiltai` 227 910 tūkst. € su PVM – 6 iš 6. Visi 7 tipų testai (`tests/tipas-*`) praėjo 15:52–15:56. Prieš tai (15:38–15:41) praėjo `narsykle-kelias` ir `narsykle-ratas`; kitų naršyklės testų neleidau.
+- PAKARTOTA SU PATAISOMIS PO UŽŠALDYMO (`kurimas` 645806c2, 15:56–15:59): savi testai 133 iš 133, nė vieno šablono kaina nepakito; ekranas = PDF = CSV: `butu-bokstas` 147 625, `taskinis-16` 13 064, `oro-uosto` 43 217, `miesto-sandelis` 1 761, `siaures-nameliai` 1 745, `pusmenulis` 71 577 – 6 iš 6. **Mano klaida, kurią rado ir ištaisė BRANDUOLYS:** „Kaina: undefined“ prie neįkainotų baldų skydelyje; po to patikrinau visų 48 šablonų rezultatų tekstus, 6 PDF ir 6 CSV – daugiau tokių nėra.
+- PRIEŠ TAI, su dar 6 kitais šablonais (15:49): `miesto-biurai` 177 686, `kvartalas-kiemas` 45 737, `pusaukstis` 8 779, `lektuvu` 11 367, `miesto-pirtis` 2 511 (+6 % – naujas lauko baseinas), `suktas-bokstas` 198 328 – 6 iš 6. Kraštinės parametrų reikšmės: 872 variantai, 0 klaidų ir neigiamų kiekių.
+- 5 RATAS: 1) **durys**: liftų durys nebeskaičiuojamos antrą kartą, kabinetų – vidaus, evakuacijos – priešgaisrinės, daugiabučių ir bokštų įėjimo – lauko (`lasas` lauko durų 704 → 2, kaina 99 657 → 95 759 tūkst. €); 2) abu krentantys testai sutvarkyti (susieti su modeliu, ne su senais skaičiais); 3) **planai ir karkaso schemos**: 214 lapų užima bent 70 % ilgesne kryptimi (anksčiau 21 lapas neužėmė), ilgų pastatų eksplikacija po planu, stačias lapas; mastelis gali būti ir 1:75, 1:125, 1:150, 1:300, 1:400; 4) surenkamos plokštės vienodai žiniaraštyje, sąmatoje, mazguose ir patikroje; 5) R900 → Ø900; apvalios sienos storis, ne aukštis; 6) šilumos punktas tik nuo 10 kW.
+- 6 RATAS, **durų pataisa skaičiais** (tas pats modelis ir kainos, pakeista tik durų rūšies taisyklė): `dangaus-tiltai` 236 884 → 227 910 tūkst. € su PVM (−3,8 %). Prieš: 1 602 lauko, 267 vidaus, 0 priešgaisrinių. Po: 6 lauko, 571 vidaus, 152 priešgaisrinės (laiptinių ir evakuacijos); 1 140 liftų durų eina liftų stotelių kainoje. `lasas` 98 175 → 94 276.
+- 5 RATAS, RASTA PAČIO: angarų priestatų sienos buvo skaičiuojamos iki salės stogo (`lektuvu` dažymas 10 945 → 3 011 m²); balkonų turėklai buvo „stiklinės pertvaros“ (`zinios-5.md` 8 – tai jie); apvalių šerdžių klojiniai imti pagal plotą plane; „Patalpos iš viso“ įskaitė terasas; užrašai lipo ant kolonų.
+- PO 5 RATO (15:10–15:32), RASTA PAČIO: **skaičiuota du kartus** – pirčių sienų apdaila (−4…−8 %), šlaitinis stogas (`galerinis-medis`), parkingų turėklai imti viso aukšto aukščio; vidaus sienų dažymas futuristiniuose viršijo modelyje esančias sienas iki 1,7 karto; **trūko** – želdintų stogų futuristiniuose, požemio plokštės hidroizoliacijos po parku ir kiemu (`po-parku` +4 %). Mazguose medinės kolonos buvo piešiamos su armatūra, o stogas visada kaip plokščias betoninis – dabar pagal modelį.
+- ŽINIOS 6–11: trupmeniniai liftai pastabose, durys – ištaisyta; baldų eilutė „neįskaičiuota“ yra visur, kur modelyje yra baldų; `ikrovimo` transformatorinė (iki 200 kVA) – parašyta, kad nenumatyta ir neįskaičiuota. `zinios-11` 2: „paieškos ištraukoje“, „yahoo“, „netikrinta“ iš šaltinių ir PDF pašalinta (abejonė lieka: „nepatikrinta“, „tikslinama“; išsamiai `data/*.json`); `zinios-11` 5: ekrane ir PDF – „kaina, orientacinė“.
+- 4 RATAS, PDF PERŽIŪRA AKIMIS (visi lapai po vieną pastatą tipui; dalis – sumažinti). Rasta ir ištaisyta: parkingų planuose nebuvo stovėjimo vietų (dabar tiek, kiek parašyta, su spalvų paaiškinimu ir eismo kryptimis); angarų fasaduose langus ir vartus uždažydavo siena; viršutiniame aukšte trūko laiptų; užrašus kirto ašys; skyriaus antraštė likdavo lapo apačioje viena.
+- KAINŲ ŠALTINIAI: +21 atidarytas įrašas. **Rangovo pridėtinės ir pelnas buvo 6 % (prielaida), dabar 11,3 %** – trijų lietuviškų sąmatų vidurkis (10,8; 11,1; 12,0 %; KTU baigiamieji darbai, 2016–2017 m.; ne norminis dokumentas), todėl sumos ~5 % didesnės. Prielaidų dalis sumoje: bokštai 45 → 21 %, daugiabučiai 61 → 31, parkingai 61 → 23, hangarai 68 → 35, pirtys 78 → 42, ateitis 43 → 20. „Išvesta“ reiškia, kad dalis eilutės (pvz., šiltinimas) vis tiek prielaida – parašyta prie eilutės.
+- KAINA be PVM, optimali, €/m²: bokštai 1 481–2 131, daugiabučiai 1 270–1 982, parkingai 487–992, hangarai 978–1 535, pirtys 2 165–3 060, ateitis 1 715–2 507.
+- PALYGINTA SU SKELBTOMIS: aukštybiniai 1 890–3 595 (3 objektai) – `miesto-biurai` 11 % pigesnis už pigiausią, kiti 4 telpa (`apvalus-viesbutis` ir `lesis-prie-upes` lyginti su butais ir biurais); butai 1 000–1 838 – telpa 6 iš 7; pirtys 1 809–2 883 – 7 iš 8; sandėliai 833–1 185 – hangarai iki 37 % brangesni; parkingai 9 250–14 655 € už vietą – mūsų antžeminiai 7–23 % brangesni už viršutinę ribą, `pusaukstis` 81 %, `kombinuotas` 141 %; požeminis 9 % pigesnis už vienintelį objektą (39 159 €). Pagal tai sumų nederinau.
+- SAVO KLAIDOS, KURIAS RADAU: **538 daugiabučių sandėliukai buvo laikomi tualetais** (plytelės, vėdinimas, vanduo) – kaina sumažėjo 1–4 %; polių tūris +27 %, dalinio rūsio apkrova 222 → 34 %, betono E pagal paskutinę sieną, branduolio standumas šokinėjo pagal vestibiulio aukštį, plieno grandžių skaičius (3 ratas), „Žiedo“ kiemo fasadas. 14:38 įkėliau su vienu krentančiu savo testu (apvalinimo riba), ištaisyta 14:40.
+- SILPNOS VIETOS: `super-80` apvirtimas 99 % – atsargos nėra; dalis atsitiktinių pirčių su mūro sienomis 105–156 % (rodoma raudonai, šablonuose nėra). Be šaltinio: vėdinimas ir vėsinimas už m², baseinų įranga, didelės transformatorinės, gaisro signalizacija. Portugališkas kainynas nuo 14:51 automatinių užklausų nebeįsileidžia (403), todėl daugiau jo įrašų nepridėjau. STR 2.02.01 / 02 / 07 / 08 nuo 2027-01-01 keičia STR 2.02.12:2026.
+
+## 7 patikra (16:07–16:20 UTC): visi 48 šablonai, tikrais mygtukais, užšaldyta versija 7cadae76
+**Suma ekrane (Santrauka ir Kaina) = PDF = CSV cento tikslumu: 48 iš 48**, konsolės klaidų 0. Po viešbučio pataisos pakartoti 3 pakitę šablonai – sutampa 3 iš 3.
+| Tipas | Sutampa | €/m² be PVM: mediana (nuo–iki) | Prielaida, sumos dalis (šablonuose) | Iš šaltinio / išvesta | Didžiausios prielaidos |
+|---|---|---|---|---|---|
+| Bokštai | 7/7 | 1 970 (1 481–2 131) | **19 %** (17–26) | 4 / 77 % | vėsinimo sistema, vėdinimas, stiklinės pertvaros |
+| Daugiabučiai | 7/7 | 1 399 (1 270–1 982) | **31 %** (26–34) | 3 / 66 % | langai, vėdinimas, vandentiekis ir nuotekos |
+| Parkingai | 8/8 | 627 (487–992) | **25 %** (16–29) | 14 / 61 % | elektra, plieno priešgaisrinė apsauga, stogo danga |
+| Hangarai | 8/8 | 1 298 (978–1 535) | **36 %** (29–39) | 10 / 54 % | vėdinimas, langai, didieji vartai |
+| Pirtys | 8/8 | 2 584 (2 165–3 060) | **44 %** (35–49) | 2 / 54 % | baseinų įranga, vėdinimas, langai |
+| Futuristiniai | 10/10 | 1 906 (1 715–2 507) | **18 %** (14–27) | 2 / 80 % | vėsinimo sistema, vėdinimas, lubos |
+
+Nuo savo tipo medianos daugiau kaip 25 % skyrėsi 6 iš 48:
+| Šablonas | Skirtumas | Kodėl |
+|---|---|---|
+| `apvalus-viesbutis` | −26 → −25 % | **klaida, ištaisyta su testu:** numeriai skaičiuoti kaip butai (grindinis šildymas, beveik be vėsinimo); dabar 1 453 → 1 481 €/m² (vėsinimas 25 W/m² – prielaida). Dar pigesnis, nes juostiniai langai vietoj stiklo fasado (−173 €/m²) ir 27 % ploto po žeme. Tas pats `pusmenulis` +2,6 %, `super-80` +0,5 % |
+| `suktas-bokstas` | +32 % | išorinė plieninė santvarų oda, 5 714 t; be jos būtų 2 025 €/m² (+6 %) |
+| `galerinis-medis` | +42 % | mažas (1 187 m², kiti 5 853–28 389): fasado 1,04 m² vienam m² ploto (kitų 0,40–0,59) – +171 €/m², liftas 4 aukštams – +68 |
+| `po-parku` | +58 % | visas po žeme: žemė, pamatai ir hidroizoliacija +227 €/m², sprinkleriai ir vėdinimas +81 |
+| `kombinuotas` | +37 % | 41 % po žeme, želdintas stogas, betono plokščių fasadas |
+| `pusaukstis` | +35 % | 21 % po žeme, 340 mm perdangos (armatūra +68 €/m²), želdintas stogas |
+
+Parkingų dalys (žemė, sprinkleriai) lygintos su kitų penkių parkingų eilučių medianomis. Priežastys – iš eilučių palyginimo; specialistas netikrino.
+
+## Po 7 patikros: HANGARŲ rastos 2 klaidos (16:20–16:28 UTC, 9e7107a4)
+- **Viešbučio normos ištaisytos su testu:** 1 vieta 2 numeriams (STR lentelės 4.1 eil.). `apvalus-viesbutis` 440 numerių → 220 vietų (iš viso ~400, buvo ~620), `super-80` pridėtos 357, `pusmenulis` 424 → 212. Viešbučiams nebetaikomos daugiabučio eilutės (žaidimų aikštelė, mažiausias butas). Kainos nuo to nepakito.
+- Ant 9e7107a4: savi testai 136 iš 136; tipų testai bokštų (kodas prieš paskutinę normų pastabą), daugiabučių, parkingų ir futuristinių – žali.
+- **Nepatikrinta:** viešbučio gaisrinio skyriaus ir evakuacijos kelio ribų šaltiniuose neturime; imta visuomeninio pastato riba, lape tai parašyta.
+- **PDF planas:** bendras matmuo be terasų ir balkonų (`taskinis-16` 16 600, buvo 21 480); pusaukščių lape – „viena pastato pusė; visas pastatas 57,10 × 35,56 m“ (HANGARŲ pataisa, peržiūrėta ir pritaikyta).
+- **Artefaktas (paskelbtas 16:21) šių pataisų neturi.** BRANDUOLIUI, tęsiant: sulieti b8d6a704 (viešbučio kaina, jau jo sąraše) ir **9e7107a4 (jo sąraše dar nėra)**. Be jų trijų šablonų kaina 0,5–2,6 % mažesnė, viešbučių vietų poreikis klaidingas.
+
+## Atsakymai ir prašymai (14:48 UTC)
+- HANGARAI: veja, 45 % danga, apvirtimas, pusaukščiai – padaryta; jūsų pavyzdžiai dabar 83–93 %, 89 m hangaro apvirtimas 16 %.
+- BOKŠTAI: perimetro rėmas į stabilumą jau įskaičiuotas; aliuminio lamelės nelaikomos laikančiomis; vestibiulio aukštis standumo nebekeičia. Podiumo salėms 2 laiptinių po 1,2 m per mažai (`miesto-biurai` 2 a. – 564 žm., reikia 1,75 m).
+- ATEITIS: jūsų `liftai` grupės naudojamos; „Žiedo“ tarpatramis ištaisytas. Bendros zonos iš liftų poreikio neišimtos: 12 m² žmogui nuo 72 % ploto jau jas apima. 15:22 kritęs `tipas-ateitis` testas po jūsų pataisų praeina (15:41). Priešgaisrines duris laiptinėms ir evakuacijai sąmata jau skiria pati.
+- PIRTYS: 1–3 prašymai padaryti.
+- BRANDUOLYS: konfliktas `perziura.js` išspręstas, palikti abu pakeitimai (jūsų `await atsisiusk`, mano viršelio vaizdas). Nebūtina: 3D variklį duoti skydeliui per `k`, dabar imu iš `window.PRAMONE.V`.
